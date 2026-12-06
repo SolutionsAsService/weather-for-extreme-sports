@@ -40,13 +40,13 @@ Rules live in the `SPORTS` array in `site/app.js` (mph, °F, %). The Method tabl
 
 © 2026 SolutionsAsService
 
-## Trail logbook (PostgreSQL)
+## Trail logbook (database)
 
-`server/` is a small Node server that serves `site/` and a logbook API. **Log this reading** saves the current place, sport, verdict and weather to PostgreSQL; the section shows the database's health and the latest entries.
+`server/` is a small Node server that serves `site/` and a logbook API. **Log this reading** saves the current place, sport, verdict and weather to a database; the section shows the database's health and the latest entries.
 
 - `GET /api/health`: database status, engine, round-trip time, row count.
 - `GET /api/readings`: latest 12 readings and totals. `POST /api/readings`: save one.
-- The `readings` table is created on first use. Set `DATABASE_URL` (and `DATABASE_SSL=require` if the database needs TLS).
+- The `readings` table is created on first use. Two backends: a DevHub **sqlite** database over HTTPS (`LIBSQL_URL` + `LIBSQL_AUTH_TOKEN`, plus `LIBSQL_HTTP_URL` when the platform advertises the wrong host), which works from a function's sandbox; or PostgreSQL (`DATABASE_URL`, `DATABASE_SSL=require` for TLS), which needs a network path to the database. libSQL wins when both are set.
 - `fluid.json` runs `server/server.js` as one function (Autheo DevHub / Shadw). `server/node_modules` is committed because that deploy runs no install step. On a plain static host the logbook says it is offline and the rest of the site works.
 
 Local: `cd server && npm install && DATABASE_URL=postgres://... node server.js`
