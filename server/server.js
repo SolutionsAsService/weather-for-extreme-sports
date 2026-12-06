@@ -35,6 +35,9 @@ function ensure() {
   }
   return ready;
 }
+function target() {
+  try { const u = new URL(process.env.DATABASE_URL); return `${u.hostname}:${u.port || 5432}`; } catch (_) { return null; }
+}
 const json = (res, code, body) => { res.writeHead(code, { "content-type": "application/json", "cache-control": "no-store" }); res.end(JSON.stringify(body)); };
 const num = (v, lo, hi) => { const n = Number(v); return Number.isFinite(n) && n >= lo && n <= hi ? n : null; };
 const text = (v, max) => String(v == null ? "" : v).replace(/[\u0000-\u001f]/g, " ").trim().slice(0, max);
@@ -47,7 +50,7 @@ async function health() {
     const row = r.rows[0];
     return { code: 200, body: { status: "healthy", database: "connected", engine: String(row.v).split(" on ")[0], rows: Number(row.n), roundTripMs: Date.now() - t0, serverTime: row.now } };
   } catch (e) {
-    return { code: 503, body: { status: "degraded", database: process.env.DATABASE_URL ? "unreachable" : "not configured", message: String(e.message || e).slice(0, 160), roundTripMs: Date.now() - t0 } };
+    return { code: 503, body: { status: "degraded", database: process.env.DATABASE_URL ? "unreachable" : "not configured", message: String(e.message || e).slice(0, 160), target: target(), roundTripMs: Date.now() - t0 } };
   }
 }
 

@@ -20,7 +20,7 @@
       } else if (r.body && r.body.status) {
         online = false; dot.className = "db-dot bad";
         stateEl.textContent = "Database " + (r.body.database || "degraded");
-        meta.textContent = r.body.message || "The server is up but the database is not answering.";
+        meta.textContent = (r.body.message || "The server is up but the database is not answering.") + (r.body.target ? ` (tried ${r.body.target})` : "");
       } else throw new Error("no api");
     } catch (_) {
       online = false; dot.className = "db-dot off";
