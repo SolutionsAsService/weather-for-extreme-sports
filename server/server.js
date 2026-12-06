@@ -87,7 +87,7 @@ async function health() {
     const r = (await q(backend() === "libsql" ? "SELECT 'SQLite ' || sqlite_version() AS v, (SELECT count(*) FROM readings) AS n" : "SELECT version() AS v, (SELECT count(*) FROM readings) AS n")).rows[0];
     return { code: 200, body: { status: "healthy", database: "connected", backend: backend(), engine: String(r.v).split(" on ")[0], rows: Number(r.n), roundTripMs: Date.now() - t0 } };
   } catch (e) {
-    return { code: 503, body: { status: "degraded", database: backend() ? "unreachable" : "not configured", message: String(e.message || e).slice(0, 160), backend: backend(), target: target(), roundTripMs: Date.now() - t0 } };
+    return { code: 503, body: { status: "degraded", database: backend() ? "unreachable" : "not configured", message: String(e.message || e).slice(0, 120) + (e.cause ? ` [${e.cause.code || e.cause.message}]` : ""), backend: backend(), target: target(), roundTripMs: Date.now() - t0 } };
   }
 }
 
