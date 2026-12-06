@@ -279,3 +279,24 @@ b.g { color: var(--go); } b.m { color: var(--marg); } b.n { color: var(--nogo); 
 .next b { font-weight: 600; }
 .next i { font-style: normal; color: var(--go); }
 .next:hover { border-color: var(--go); }
+
+/* ---------- logbook ---------- */
+.logbook { padding: clamp(3.5rem, 8vw, 6rem) 0; border-bottom: 1px solid var(--line); }
+.log-grid { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .log-grid { grid-template-columns: 340px minmax(0, 1fr); align-items: start; } }
+.log-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; display: grid; gap: 12px; }
+.db-line { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 1.05rem; }
+.db-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--faint); box-shadow: 0 0 0 4px rgba(127, 146, 161, .18); flex: none; }
+.db-dot.ok { background: var(--go); box-shadow: 0 0 0 4px rgba(60, 203, 127, .22); }
+.db-dot.bad { background: var(--nogo); box-shadow: 0 0 0 4px rgba(239, 83, 80, .22); }
+.db-meta { margin: 0; color: var(--dim); font: 500 .85rem/1.4 var(--mono); }
+.log-msg { margin: 0; min-height: 1.4em; color: var(--dim); font-size: .95rem; }
+.log-stats { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.log-stats div { background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.log-stats dt { color: var(--dim); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; }
+.log-stats dd { margin: 2px 0 0; font: 800 1.35rem/1 var(--display); }
+.log-list { overflow-x: auto; }
+.log-list table { width: 100%; }
+.v { display: inline-block; padding: 2px 10px; border-radius: 999px; font-weight: 700; font-size: .8rem; border: 1px solid currentColor; }
+.v-go { color: var(--go); } .v-marginal { color: var(--marg); } .v-nogo { color: var(--nogo); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

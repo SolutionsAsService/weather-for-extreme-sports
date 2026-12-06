@@ -28,6 +28,7 @@
       <a href="#windows">Windows</a>
       <a href="#charts">48 hours</a>
       <a href="#week">Week</a>
+      <a href="#logbook">Logbook</a>
       <a href="#method">Method</a>
     </nav>
     <div class="top-tools">
@@ -177,6 +178,33 @@
     </div>
   </section>
 
+  <!-- ================= LOGBOOK ================= -->
+  <section id="logbook" class="logbook" aria-labelledby="log-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Saved in PostgreSQL</p>
+        <h2 id="log-title">The trail <em>logbook.</em></h2>
+        <p class="sec-lede">Log the reading for the place and sport you are looking at. Every entry is written to a PostgreSQL database on Autheo DevHub and read back, so you can watch the database work.</p>
+      </div>
+      <div class="log-grid">
+        <div class="log-card">
+          <p class="db-line"><span class="db-dot" id="db-dot" aria-hidden="true"></span> <b id="db-state">Checking database&hellip;</b></p>
+          <p class="db-meta" id="db-meta">&nbsp;</p>
+          <button class="btn btn-go" id="log-btn" type="button" disabled>Log this reading</button>
+          <p class="log-msg" id="log-msg" role="status" aria-live="polite">&nbsp;</p>
+          <dl class="log-stats" id="log-stats"></dl>
+        </div>
+        <div class="log-list">
+          <table class="rules" id="log-table">
+            <caption class="sr">Latest logged readings</caption>
+            <thead><tr><th scope="col">When</th><th scope="col">Place</th><th scope="col">Sport</th><th scope="col">Verdict</th><th scope="col">Wind</th><th scope="col">Temp</th></tr></thead>
+            <tbody id="log-rows"><tr><td colspan="6">Loading&hellip;</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= LIGHT ================= -->
   <section class="light" aria-labelledby="light-title">
     <div class="wrap light-in">
@@ -228,5 +256,6 @@
 </footer>
 
 <script src="app.js" defer></script>
+<script src="logbook.js" defer></script>
 </body>
 </html>

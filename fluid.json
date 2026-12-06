@@ -1,0 +1,17 @@
+{
+  "project": "weather-for-extreme-sports",
+  "functions": [
+    {
+      "name": "web",
+      "runtime": "node",
+      "start_cmd": ["node", "server/server.js"],
+      "max_concurrency": 20,
+      "min_instances": 1,
+      "max_instances": 2,
+      "idle_ttl_secs": 60
+    }
+  ],
+  "routes": [
+    { "pattern": "/", "target": { "function": "web" } }
+  ]
+}

@@ -39,3 +39,14 @@ Ready for Vercel as-is: framework none, no install or build step. The root `verc
 Rules live in the `SPORTS` array in `site/app.js` (mph, °F, %). The Method table is generated from it. If you change a wind threshold, update `LIMITS` for the chart's dashed lines too.
 
 © 2026 SolutionsAsService
+
+## Trail logbook (PostgreSQL)
+
+`server/` is a small Node server that serves `site/` and a logbook API. **Log this reading** saves the current place, sport, verdict and weather to PostgreSQL; the section shows the database's health and the latest entries.
+
+- `GET /api/health`: database status, engine, round-trip time, row count.
+- `GET /api/readings`: latest 12 readings and totals. `POST /api/readings`: save one.
+- The `readings` table is created on first use. Set `DATABASE_URL` (and `DATABASE_SSL=require` if the database needs TLS).
+- `fluid.json` runs `server/server.js` as one function (Autheo DevHub / Shadw). `server/node_modules` is committed because that deploy runs no install step. On a plain static host the logbook says it is offline and the rest of the site works.
+
+Local: `cd server && npm install && DATABASE_URL=postgres://... node server.js`

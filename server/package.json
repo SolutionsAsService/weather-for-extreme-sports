@@ -1,0 +1,3 @@
+{ "name": "outrider-server", "version": "1.0.0", "private": true, "license": "MIT",
+  "description": "Serves the Outrider site and its trail logbook API, backed by PostgreSQL.",
+  "main": "server.js", "dependencies": { "pg": "^8.13.0" } }

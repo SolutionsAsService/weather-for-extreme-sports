@@ -542,6 +542,15 @@
   let rz;
   addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(renderCharts, 150); });
 
+  // The logbook (logbook.js) reads the current place, sport and hour through this.
+  window.Outrider = { current: () => {
+    const h = state.hours[0], sp = SPORTS.find((x) => x.id === state.sport);
+    if (!h || !state.place || !sp) return null;
+    const g = grade(sp, h);
+    return { place: placeName(state.place), lat: state.place.latitude, lon: state.place.longitude, sport: sp.id, sportName: sp.name,
+      verdict: g.c === "g" ? "go" : g.c === "m" ? "marginal" : "nogo", why: g.why, temp: h.temp, feels: h.feel, wind: h.wind, gust: h.gust, rain: h.pop };
+  } };
+
   const first = state.lastQ || "Moab";
   $("q").value = first;
   load(first);
